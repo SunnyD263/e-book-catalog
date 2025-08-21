@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h2>Výpis knih</h2>
+<table class="print">
+  <thead>
+  <tr><th>Název</th><th>Autor</th><th>Rok</th></tr>
+  </thead>
+  <tbody>
+  {% for b in books %}
+    <tr>
+      <td>{{ b.title }}</td><td>{{ b.author }}</td><td>{{ b.year ?? '—' }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<script>window.print()</script>
+{% endblock %}

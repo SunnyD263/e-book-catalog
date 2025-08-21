@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ book.title }} – detail{% endblock %}
+
+{% block body %}
+<article>
+  <h2>{{ book.title }}</h2>
+  <p><strong>Autor:</strong> {{ book.author }}</p>
+  <p><strong>Rok:</strong> {{ book.year ?? '—' }}</p>
+  {% if book.rating is not null %}
+    <p><strong>Hodnocení:</strong> {{ book.rating }}/5</p>
+  {% endif %}
+  {% if book.description %}
+    <p>{{ book.description }}</p>
+  {% endif %}
+</article>
+<p><a href="{{ path('book_index') }}">← Zpět na katalog</a></p>
+{% endblock %}
