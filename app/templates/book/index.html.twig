@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Knihy{% endblock %}
+
+{% block body %}
+  <h1>Knihy</h1>
+
+  {% if books is empty %}
+    <p>Žádné záznamy. Přidej data (fixtures nebo přes CRUD/formulář).</p>
+  {% else %}
+    <table>
+      <thead>
+        <tr><th>Titul</th><th>Autor</th><th>Rok</th><th>Hodnocení</th></tr>
+      </thead>
+      <tbody>
+        {% for b in books %}
+          <tr>
+            <td>{{ b.title }}</td>
+            <td>{{ b.author }}</td>
+            <td>{{ b.year ?? '—' }}</td>
+            <td>{{ b.rating ?? '—' }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}
