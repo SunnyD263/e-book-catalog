@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+{% block title %}Import knih z JSON{% endblock %}
+
+{% block body %}
+<h2>Import knih z JSON</h2>
+
+{% for label, messages in app.flashes %}
+  {% for msg in messages %}
+    <div class="flash {{ label }}">{{ msg }}</div>
+  {% endfor %}
+{% endfor %}
+
+{% if errors is defined and errors %}
+  <div class="flash error">
+    <p><strong>V souboru jsou chyby:</strong></p>
+    <ul>
+      {% for e in errors %}<li>{{ e }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+{{ form_start(form, { attr: { enctype: 'multipart/form-data' } }) }}
+  {{ form_row(form.jsonFile) }}
+  <button type="submit">Importovat</button>
+{{ form_end(form) }}
+
+<hr>
+<p><strong>Očekávaný formát:</strong></p>
+<pre>[
+  {
+    "title": "Nadace",
+    "author": "Isaac Asimov",
+    "year": 1951,
+    "description": "První díl ságy…",
+    "rating": 4.6
+  },
+  {
+    "title": "Duna",
+    "author": "Frank Herbert",
+    "year": 1965,
+    "rating": 5
+  }
+]</pre>
+<p>Nebo:</p>
+<pre>{ "books": [ { "title": "...", "author": "..." } ] }</pre>
+{% endblock %}

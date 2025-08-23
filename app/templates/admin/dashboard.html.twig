@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h2>Admin</h2>
+<p><a href="{{ path('admin_book_index') }}">Seznam knih (správa)</a></p>
+<p><a href="{{ path('admin_book_new') }}">Přidat knihu</a></p>
+<p><a href="{{ path('admin_import') }}">Importovat z JSON</a></p>
+<p>
+  <form action="{{ path('admin_logout') }}" method="post" style="display:inline">
+    <button type="submit">Odhlásit</button>
+  </form>
+</p>
+{% endblock %}

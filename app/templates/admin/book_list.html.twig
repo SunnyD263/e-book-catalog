@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+{% block title %}Správa knih{% endblock %}
+
+{% block body %}
+<h2>Správa knih</h2>
+
+{% for label, messages in app.flashes %}
+  {% for msg in messages %}
+    <div class="flash {{ label }}">{{ msg }}</div>
+  {% endfor %}
+{% endfor %}
+
+<p><a href="{{ path('admin_book_new') }}">+ Přidat knihu</a></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Titul</th><th>Autor</th><th>Rok</th><th>Hodnocení</th><th style="width:150px">Akce</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for b in books %}
+    <tr>
+      <td>{{ b.title }}</td>
+      <td>{{ b.author }}</td>
+      <td>{{ b.year ?? '—' }}</td>
+      <td>{{ b.rating is not null ? b.rating : '—' }}</td>
+      <td>
+        <a href="{{ path('admin_book_edit', {id: b.id}) }}">Upravit</a>
+        <form action="{{ path('admin_book_delete', {id: b.id}) }}" method="post" style="display:inline" onsubmit="return confirm('Smazat knihu „{{ b.title }}“?');">
+          <input type="hidden" name="_token" value="{{ csrf_token('delete_book_' ~ b.id) }}">
+          <button type="submit">Smazat</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="5">Zatím žádné knihy.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

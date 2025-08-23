@@ -12,6 +12,54 @@
         {% endblock %}
     </head>
     <body>
+    {# aktivní route pro zvýraznění #}
+    {% set route = app.request.attributes.get('_route') %}
+    {% set isAdmin = app.session and app.session.get('admin') %}
+
+    <header class="site-header">
+        <nav class="navbar">
+        <a class="brand" href="{{ path('home') }}">Katalog e-knih</a>
+
+        <ul class="nav">
+            <li><a href="{{ path('book_index') }}" class="{{ route starts with 'book_' ? 'active' : '' }}">Knihy</a></li>
+            <li><a href="{{ path('book_print') }}">Tisk</a></li>
+        </ul>
+
+        <ul class="nav right">
+            {% if isAdmin %}
+            <li class="dropdown">
+                <button class="linklike">Admin ▾</button>
+                <ul class="dropdown-menu">
+                <li><a href="{{ path('admin_dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ path('admin_book_index') }}">Správa knih</a></li>
+                <li><a href="{{ path('admin_book_new') }}">Přidat knihu</a></li>
+                <li><a href="{{ path('admin_import') }}">Import z JSON</a></li>
+                </ul>
+            </li>
+            <li>
+                <form action="{{ path('admin_logout') }}" method="post">
+                <button type="submit" class="linklike">Odhlásit</button>
+                </form>
+            </li>
+            {% else %}
+            <li><a href="{{ path('admin_login') }}" class="{{ route == 'admin_login' ? 'active' : '' }}">Přihlásit</a></li>
+            {% endif %}
+        </ul>
+        </nav>
+    </header>
+
+    {# globální flash zprávy #}
+    <div class="flashes">
+        {% for label, messages in app.flashes %}
+        {% for msg in messages %}
+            <div class="flash {{ label }}">{{ msg }}</div>
+        {% endfor %}
+        {% endfor %}
+    </div>
+
+    <main>
         {% block body %}{% endblock %}
+    </main>
     </body>
 </html>
+

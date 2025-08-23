@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Úvod{% endblock %}
+
+{% block body %}
+  <h2>Vítej v katalogu e-knih</h2>
+  <p>Pokračuj na seznam knih nebo do administrace.</p>
+  <p>
+    <a href="{{ path('book_index') }}">Seznam knih</a> |
+    <a href="{{ path('admin_login') }}">Admin</a>
+  </p>
+{% endblock %}

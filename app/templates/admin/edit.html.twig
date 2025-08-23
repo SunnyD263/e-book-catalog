@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+{% block title %}Upravit: {{ book.title }}{% endblock %}
+
+{% block body %}
+<h2>Upravit knihu</h2>
+
+{% for label, messages in app.flashes %}
+  {% for msg in messages %}
+    <div class="flash {{ label }}">{{ msg }}</div>
+  {% endfor %}
+{% endfor %}
+
+{{ form_start(form) }}
+  {{ form_errors(form) }}
+  {{ form_row(form.title) }}
+  {{ form_row(form.author) }}
+  {{ form_row(form.year) }}
+  {{ form_row(form.description) }}
+  {{ form_row(form.rating) }}
+  <button type="submit">Uložit změny</button>
+  <a href="{{ path('admin_book_index') }}">Zpět na seznam</a>
+{{ form_end(form) }}
+{% endblock %}
