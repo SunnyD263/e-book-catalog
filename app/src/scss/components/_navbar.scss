@@ -23,5 +23,7 @@
     a { display: block; color: $brand-fg; padding: 6px 8px; text-decoration: none; border-radius: $radius;
         &:hover { background: rgba(255,255,255,.12); } }
   }
-  &:hover &__menu { display: block; }
+  &:hover &__menu,
+  &:focus-within &__menu,
+  &.is-open &__menu { display:block; }
 }

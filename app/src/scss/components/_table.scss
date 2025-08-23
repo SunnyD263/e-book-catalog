@@ -1,4 +1,5 @@
 @use '../globals' as *;
+@use "sass:color";
 
 /* Desktop */
 .table {
@@ -16,7 +17,7 @@
   thead th {
     text-align: left;
     font-weight: 700;
-    background: mix($brand-bg, #fff, 12%); 
+    background: color.mix($brand-bg, #fff, $weight: 12%);
     color: #0b3d4a;
     border-bottom: 1px solid #dfe7ec;
   }
