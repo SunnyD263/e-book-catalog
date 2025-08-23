@@ -1,0 +1,8 @@
+@use '../globals' as *;
+
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #bfe4f2; }
+main { @include container; margin-top: 16px; }
+a { color: #004b6b; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 6px 8px; border-bottom: 1px solid #dfe7ec; }

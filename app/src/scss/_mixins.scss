@@ -1,0 +1,3 @@
+@use 'variables' as *;
+@mixin container { max-width: $maxw; margin: 0 auto; padding: 0 16px; }
+@mixin btn-reset { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }

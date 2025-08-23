@@ -1,0 +1,19 @@
+{
+  "name": "app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "author": "",
+  "license": "ISC",
+  "main": "index.js",
+  "directories": { "test": "tests" },
+  "devDependencies": {
+    "sass": "^1.90.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "sass:watch": "sass --watch --no-source-map --load-path=src/scss src/scss/app.scss:public/css/main.css src/scss/print.scss:public/css/print.css",
+    "sass:build": "sass --style=compressed --load-path=src/scss src/scss/app.scss:public/css/main.css src/scss/print.scss:public/css/print.css"
+  }
+}
+

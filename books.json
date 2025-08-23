@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Hobit aneb Cesta tam a zase zpátky",
+    "author": "J. R. R. Tolkien",
+    "year": 1937,
+    "description": "Klasický fantasy příběh o Bilbovi Pytlíkovi a jeho cestě se skupinou trpaslíků za pokladem hlídaným drakem Šmakem.",
+    "rating": 4.9
+  },
+  {
+    "title": "Sto roků samoty",
+    "author": "Gabriel García Márquez",
+    "year": 1967,
+    "description": "Magický realismus v příběhu rodu Buendíů z městečka Macondo, který se stal jedním z nejvýznamnějších románů 20. století.",
+    "rating": 4.7
+  },
+  {
+    "title": "Malý princ",
+    "author": "Antoine de Saint-Exupéry",
+    "year": 1943,
+    "description": "Poetická pohádka pro děti i dospělé o přátelství, lásce a smyslu života.",
+    "rating": 4.8
+  }
+]

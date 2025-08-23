@@ -1,0 +1,55 @@
+@use '../globals' as *;
+
+/* Desktop */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border: 1px solid #e6edf2;
+  border-radius: $radius;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(11, 61, 74, .06);
+
+  th, td { padding: 12px 16px; }
+
+  thead th {
+    text-align: left;
+    font-weight: 700;
+    background: mix($brand-bg, #fff, 12%); 
+    color: #0b3d4a;
+    border-bottom: 1px solid #dfe7ec;
+  }
+
+  tbody tr:not(:last-child) td { border-bottom: 1px solid #eef3f6; }
+  tbody tr:hover { background: #f8fcfe; }
+
+  td.num { text-align: left; font-variant-numeric: tabular-nums; }
+}
+
+/* Mobil:*/
+@media (max-width: 720px) {
+  .table {
+    border-radius: $radius;
+    thead { display: none; }
+    tbody tr {
+      display: block;
+      padding: 10px 14px;
+      border-bottom: 1px solid #e9eef2;
+    }
+    tbody tr:hover { background: #fff; }
+    td {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 8px;
+      padding: 6px 0;
+      border: 0;
+    }
+    td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      color: #556270;
+    }
+    td.num { justify-content: end; }
+  }
+}

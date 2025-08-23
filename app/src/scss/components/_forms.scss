@@ -1,0 +1,8 @@
+@use '../globals' as *;
+
+.flashes { @include container; margin-top: 10px; }
+.flash { padding: 8px 12px; border-radius: $radius; margin: 6px 0;
+  &.success { background:#e6ffed; color:#135b2c; }
+  &.error   { background:#ffe6e6; color:#7a1212; }
+  &.warning { background:#fff6e0; color:#8a5a00; }
+}

@@ -2,8 +2,10 @@
 <html>
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
+        <title>{% block title %}Katalog e-knih{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+        <link rel="stylesheet" href="{{ asset('css/print.css') }}" media="print">
         {% block stylesheets %}
         {% endblock %}
 
@@ -12,51 +14,42 @@
         {% endblock %}
     </head>
     <body>
-    {# aktivní route pro zvýraznění #}
     {% set route = app.request.attributes.get('_route') %}
     {% set isAdmin = app.session and app.session.get('admin') %}
-
     <header class="site-header">
-        <nav class="navbar">
+    <nav class="navbar">
         <a class="brand" href="{{ path('home') }}">Katalog e-knih</a>
-
         <ul class="nav">
-            <li><a href="{{ path('book_index') }}" class="{{ route starts with 'book_' ? 'active' : '' }}">Knihy</a></li>
-            <li><a href="{{ path('book_print') }}">Tisk</a></li>
+        <li><a class="nav__link {{ route starts with 'book_' ? 'active' : '' }}" href="{{ path('book_index') }}">Knihy</a></li>
+        <li><a class="nav__link" href="{{ path('book_print') }}">Tisk</a></li>
         </ul>
-
-        <ul class="nav right">
-            {% if isAdmin %}
+        <ul class="nav nav--right">
+        {% if isAdmin %}
             <li class="dropdown">
-                <button class="linklike">Admin ▾</button>
-                <ul class="dropdown-menu">
+            <button class="dropdown__btn">Admin ▾</button>
+            <ul class="dropdown__menu">
                 <li><a href="{{ path('admin_dashboard') }}">Dashboard</a></li>
                 <li><a href="{{ path('admin_book_index') }}">Správa knih</a></li>
                 <li><a href="{{ path('admin_book_new') }}">Přidat knihu</a></li>
                 <li><a href="{{ path('admin_import') }}">Import z JSON</a></li>
-                </ul>
+            </ul>
             </li>
             <li>
-                <form action="{{ path('admin_logout') }}" method="post">
-                <button type="submit" class="linklike">Odhlásit</button>
-                </form>
+            <form action="{{ path('admin_logout') }}" method="post"><button class="linklike" type="submit">Odhlásit</button></form>
             </li>
-            {% else %}
-            <li><a href="{{ path('admin_login') }}" class="{{ route == 'admin_login' ? 'active' : '' }}">Přihlásit</a></li>
-            {% endif %}
+        {% else %}
+            <li><a class="nav__link {{ route == 'admin_login' ? 'active' : '' }}" href="{{ path('admin_login') }}">Přihlásit</a></li>
+        {% endif %}
         </ul>
-        </nav>
+    </nav>
     </header>
 
-    {# globální flash zprávy #}
     <div class="flashes">
-        {% for label, messages in app.flashes %}
-        {% for msg in messages %}
-            <div class="flash {{ label }}">{{ msg }}</div>
-        {% endfor %}
-        {% endfor %}
+    {% for label, messages in app.flashes %}
+        {% for msg in messages %}<div class="flash {{ label }}">{{ msg }}</div>{% endfor %}
+    {% endfor %}
     </div>
-
+    
     <main>
         {% block body %}{% endblock %}
     </main>
